@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Somna — Your New Nighttime Ritual</title>
+<meta name="description" content="A rich, non-irritating magnesium butter with lavender essential oil. Designed for your nightly wind-down routine. Shop Somna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0e1a;
+    --bg-card: #111827;
+    --bg-card-hover: #1a2235;
+    --navy: #1e293b;
+    --slate: #334155;
+    --lavender-soft: #c4b5fd;
+    --lavender-glow: #a78bfa;
+    --cream: #f1ede6;
+    --cream-muted: #d4cfc7;
+    --white: #fafaf9;
+    --gold: #d4a853;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Outfit', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  a { color: var(--lavender-soft); text-decoration: none; transition: color 0.3s; }
+  a:hover { color: var(--lavender-glow); }
+
+  /* ========== NAV ========== */
+  .somna-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(196, 181, 253, 0.06);
+  }
+
+  .somna-logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .somna-nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .somna-nav-links a {
+    color: var(--cream-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .somna-nav-links a:hover { color: var(--lavender-soft); }
+
+  .somna-nav-right {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .somna-nav-cart {
+    color: var(--cream-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .somna-nav-cta {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--lavender-soft);
+    color: var(--lavender-soft);
+    padding: 0.6rem 1.8rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .somna-nav-cta:hover {
+    background: var(--lavender-soft);
+    color: var(--bg-deep);
+  }
+
+  /* ========== MOBILE MENU ========== */
+  .somna-mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  /* ========== HERO ========== */
+  .somna-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .somna-hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(ellipse, rgba(167, 139, 250, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .somna-hero-content {
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .somna-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--lavender-soft);
+    margin-bottom: 2rem;
+    font-weight: 400;
+    opacity: 0;
+    animation: somnaFadeUp 1s 0.3s forwards;
+  }
+
+  .somna-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: somnaFadeUp 1s 0.5s forwards;
+  }
+
+  .somna-hero h1 em {
+    font-style: italic;
+    color: var(--lavender-soft);
+  }
+
+  .somna-hero-sub {
+    font-size: 1.1rem;
+    color: var(--cream-muted);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    opacity: 0;
+    animation: somnaFadeUp 1s 0.7s forwards;
+  }
+
+  .somna-hero-price {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--cream-muted);
+    opacity: 0;
+    animation: somnaFadeUp 1s 1.1s forwards;
+  }
+
+  .somna-old-price {
+    text-decoration: line-through;
+    opacity: 0.5;
+    margin-right: 0.5rem;
+  }
+
+  .somna-current-price {
+    color: var(--white);
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+
+  /* ========== BUTTONS ========== */
+  .somna-btn {
+    display: inline-block;
+    background: var(--lavender-soft);
+    color: var(--bg-deep);
+    padding: 1rem 3rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s;
+    opacity: 0;
+    animation: somnaFadeUp 1s 0.9s forwards;
+  }
+
+  .somna-btn:hover {
+    background: var(--lavender-glow);
+    color: var(--bg-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(167, 139, 250, 0.25);
+  }
+
+  .somna-btn-outline {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--lavender-soft);
+    color: var(--lavender-soft);
+    padding: 1rem 3rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+
+  .somna-btn-outline:hover {
+    background: var(--lavender-soft);
+    color: var(--bg-deep);
+  }
+
+  .somna-btn-static {
+    display: inline-block;
+    background: var(--lavender-soft);
+    color: var(--bg-deep);
+    padding: 1rem 3rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+
+  .somna-btn-static:hover {
+    background: var(--lavender-glow);
+    color: var(--bg-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(167, 139, 250, 0.25);
+  }
+
+  /* ========== SECTIONS ========== */
+  .somna-section {
+    padding: 6rem 2rem;
+  }
+
+  .somna-section-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .somna-section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--lavender-soft);
+    margin-bottom: 1rem;
+  }
+
+  .somna-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .somna-section-subtitle {
+    font-size: 1rem;
+    color: var(--cream-muted);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .somna-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--lavender-soft);
+    opacity: 0.3;
+    margin: 0 auto;
+  }
+
+  /* ========== BENEFITS ========== */
+  .somna-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .somna-benefit-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(196, 181, 253, 0.06);
+    padding: 2.5rem 2rem;
+    transition: all 0.4s;
+  }
+
+  .somna-benefit-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(196, 181, 253, 0.12);
+    transform: translateY(-4px);
+  }
+
+  .somna-benefit-icon { font-size: 1.8rem; margin-bottom: 1.2rem; }
+
+  .somna-benefit-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .somna-benefit-card p {
+    font-size: 0.9rem;
+    color: var(--cream-muted);
+    line-height: 1.7;
+  }
+
+  /* ========== STEPS ========== */
+  .somna-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .somna-step { text-align: center; padding: 2rem 1rem; }
+
+  .somna-step-number {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(196, 181, 253, 0.12);
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .somna-step h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .somna-step p { font-size: 0.85rem; color: var(--cream-muted); line-height: 1.7; }
+
+  /* ========== INGREDIENTS ========== */
+  .somna-ingredients {
+    background: var(--bg-card);
+    border-top: 1px solid rgba(196, 181, 253, 0.06);
+    border-bottom: 1px solid rgba(196, 181, 253, 0.06);
+  }
+
+  .somna-ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .somna-ingredient { text-align: center; padding: 2rem 1.5rem; }
+
+  .somna-ingredient-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid rgba(196, 181, 253, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.5rem;
+    color: var(--lavender-soft);
+  }
+
+  .somna-ingredient h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .somna-ingredient p { font-size: 0.85rem; color: var(--cream-muted); line-height: 1.7; }
+
+  /* ========== FAQ ========== */
+  .somna-faq-list { max-width: 680px; margin-top: 3rem; }
+
+  .somna-faq-list details {
+    border-bottom: 1px solid rgba(196, 181, 253, 0.08);
+    padding: 1.8rem 0;
+  }
+
+  .somna-faq-list summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .somna-faq-list summary::-webkit-details-marker { display: none; }
+  .somna-faq-list summary::marker { display: none; content: ""; }
+
+  .somna-faq-list summary::after {
+    content: "+";
+    color: var(--lavender-soft);
+    font-size: 1.5rem;
+    font-weight: 300;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-left: 1rem;
+  }
+
+  .somna-faq-list details[open] summary::after { transform: rotate(45deg); }
+
+  .somna-faq-list details p {
+    padding-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--cream-muted);
+    line-height: 1.8;
+  }
+
+  /* ========== CTA BANNER ========== */
+  .somna-cta-banner {
+    text-align: center;
+    padding: 8rem 2rem;
+    position: relative;
+  }
+
+  .somna-cta-banner::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(167, 139, 250, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .somna-cta-banner h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .somna-cta-banner p {
+    color: var(--cream-muted);
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ========== FOOTER ========== */
+  .somna-footer {
+    border-top: 1px solid rgba(196, 181, 253, 0.06);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .somna-footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+  }
+
+  .somna-footer-links { display: flex; gap: 2rem; list-style: none; }
+
+  .somna-footer-links a {
+    color: var(--slate);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .somna-footer-links a:hover { color: var(--cream-muted); }
+
+  .somna-footer-copy { font-size: 0.7rem; color: var(--slate); }
+
+  /* ========== SCROLL REVEAL ========== */
+  .somna-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .somna-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes somnaFadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .somna-nav { padding: 1rem 1.5rem; }
+    .somna-nav-links { display: none; }
+    .somna-mobile-toggle { display: block; }
+    .somna-nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(10, 14, 26, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 2rem;
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(196, 181, 253, 0.06);
+    }
+    .somna-benefits-grid { grid-template-columns: 1fr; }
+    .somna-steps { grid-template-columns: repeat(2, 1fr); }
+    .somna-ingredients-grid { grid-template-columns: 1fr; }
+    .somna-footer {
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .somna-footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="somna-nav">
+  <a href="#" class="somna-logo">Somna</a>
+  <button class="somna-mobile-toggle" onclick="document.querySelector('.somna-nav-links').classList.toggle('open')">☰</button>
+  <ul class="somna-nav-links">
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="somna-nav-right">
+    <a href="#" class="somna-nav-cart">Cart (0)</a>
+    <a href="#" class="somna-nav-cta">Shop Now</a>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="somna-hero">
+  <div class="somna-hero-content">
+    <p class="somna-eyebrow">Magnesium Sleep Balm</p>
+    <h1>Your new <em>nighttime</em> ritual</h1>
+    <p class="somna-hero-sub">A rich, velvety magnesium butter infused with lavender essential oil. Two minutes before bed that change how you wake up.</p>
+    <a href="#" class="somna-btn">Shop Now — £19.99</a>
+    <p class="somna-hero-price">
+      <span class="somna-old-price">£29.99</span>
+      <span class="somna-current-price">£19.99</span>
+    </p>
+    <div style="margin-top:2rem;opacity:0;animation:somnaFadeUp 1s 1.3s forwards;">
+      <a href="#" class="somna-btn-outline">Buy Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BENEFITS ========== -->
+<div class="somna-divider"></div>
+
+<section id="benefits" class="somna-section somna-reveal">
+  <div class="somna-section-inner">
+    <p class="somna-section-eyebrow">Why Somna</p>
+    <h2 class="somna-section-title">Better evenings. Better mornings.</h2>
+    <p class="somna-section-subtitle">No pills. No gummies. No blue-light glasses. Just a simple ritual that helps your body do what it already knows how to do — rest.</p>
+
+    <div class="somna-benefits-grid">
+      <div class="somna-benefit-card">
+        <div class="somna-benefit-icon">🌙</div>
+        <h3>Nightly Ritual</h3>
+        <p>Two minutes of calm before bed. Massage into your skin and let the lavender signal to your body that the day is done.</p>
+      </div>
+      <div class="somna-benefit-card">
+        <div class="somna-benefit-icon">🧴</div>
+        <h3>Topical Magnesium</h3>
+        <p>Applied directly through the skin. No digestion required. No stomach discomfort. Just smooth it on.</p>
+      </div>
+      <div class="somna-benefit-card">
+        <div class="somna-benefit-icon">🪻</div>
+        <h3>Lavender Infused</h3>
+        <p>Natural lavender essential oil, traditionally used to promote a sense of calm. The scent alone changes the mood of your evening.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW TO USE ========== -->
+<div class="somna-divider"></div>
+
+<section id="how" class="somna-section somna-reveal">
+  <div class="somna-section-inner">
+    <p class="somna-section-eyebrow">How It Works</p>
+    <h2 class="somna-section-title">Four steps. Two minutes.</h2>
+    <p class="somna-section-subtitle">The simplest addition to your evening you'll ever make.</p>
+
+    <div class="somna-steps">
+      <div class="somna-step">
+        <div class="somna-step-number">01</div>
+        <h3>Scoop</h3>
+        <p>Take a small amount of balm from the jar before bed.</p>
+      </div>
+      <div class="somna-step">
+        <div class="somna-step-number">02</div>
+        <h3>Massage</h3>
+        <p>Apply to shoulders, neck, chest, or the soles of your feet.</p>
+      </div>
+      <div class="somna-step">
+        <div class="somna-step-number">03</div>
+        <h3>Absorb</h3>
+        <p>Let it sink in for a minute or two. It won't leave residue on your sheets.</p>
+      </div>
+      <div class="somna-step">
+        <div class="somna-step-number">04</div>
+        <h3>Lights off</h3>
+        <p>That's it. Your evening just got better.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INGREDIENTS ========== -->
+<section id="ingredients" class="somna-section somna-ingredients somna-reveal">
+  <div class="somna-section-inner">
+    <p class="somna-section-eyebrow">What's Inside</p>
+    <h2 class="somna-section-title">Three ingredients. Nothing more.</h2>
+    <p class="somna-section-subtitle">A clean formula designed for nightly use on most skin types.</p>
+
+    <div class="somna-ingredients-grid">
+      <div class="somna-ingredient">
+        <div class="somna-ingredient-icon">✦</div>
+        <h3>Magnesium Butter</h3>
+        <p>A topical form of magnesium, applied directly to the skin where you need it most.</p>
+      </div>
+      <div class="somna-ingredient">
+        <div class="somna-ingredient-icon">✦</div>
+        <h3>Lavender Essential Oil</h3>
+        <p>Traditionally used to promote relaxation and a sense of calm before rest.</p>
+      </div>
+      <div class="somna-ingredient">
+        <div class="somna-ingredient-icon">✦</div>
+        <h3>Gentle Base</h3>
+        <p>Non-irritating, skin-friendly formula. No harsh chemicals, no synthetic fragrance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<div class="somna-divider"></div>
+
+<section id="faq" class="somna-section somna-reveal">
+  <div class="somna-section-inner">
+    <p class="somna-section-eyebrow">Questions</p>
+    <h2 class="somna-section-title">Frequently asked</h2>
+
+    <div class="somna-faq-list">
+      <details>
+        <summary>How long does one jar last?</summary>
+        <p>With nightly use, one jar typically lasts 4–6 weeks depending on how much you apply per session.</p>
+      </details>
+      <details>
+        <summary>Is it greasy?</summary>
+        <p>No. The formula absorbs quickly and won't leave residue on your sheets or pillowcase.</p>
+      </details>
+      <details>
+        <summary>When will I notice a difference?</summary>
+        <p>Many people notice a difference within the first few nights. For best results, use it consistently as part of your nightly routine for at least two weeks.</p>
+      </details>
+      <details>
+        <summary>Is it suitable for sensitive skin?</summary>
+        <p>The formula is designed to be gentle and non-irritating for most skin types. If you have a known allergy to any of the listed ingredients, please check before use.</p>
+      </details>
+      <details>
+        <summary>How long does delivery take?</summary>
+        <p>Please allow 10–20 business days for delivery. We'll send you a tracking number as soon as your order ships.</p>
+      </details>
+      <details>
+        <summary>What's your returns policy?</summary>
+        <p>If you're not happy with your balm, contact us within 30 days for a full refund. No questions asked.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<div class="somna-divider"></div>
+
+<section class="somna-cta-banner">
+  <h2>Ready for better evenings?</h2>
+  <p>Your new nighttime ritual is one click away.</p>
+  <a href="#" class="somna-btn-static">Shop Now — £19.99</a>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="somna-footer">
+  <div class="somna-footer-logo">Somna</div>
+  <ul class="somna-footer-links">
+    <li><a href="#">Shipping</a></li>
+    <li><a href="#">Returns</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Privacy Policy</a></li>
+  </ul>
+  <p class="somna-footer-copy">&copy; 2026 Somna. All rights reserved.</p>
+</footer>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.somna-reveal');
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(function(el) { observer.observe(el); });
+</script>
+
+</body>
+</html>
